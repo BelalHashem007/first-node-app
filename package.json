@@ -1,0 +1,25 @@
+{
+  "name": "first-node-app",
+  "version": "1.0.0",
+  "description": "Making a node server that sends a html page based on different url path.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BelalHashem007/first-node-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/BelalHashem007/first-node-app/issues"
+  },
+  "homepage": "https://github.com/BelalHashem007/first-node-app#readme",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

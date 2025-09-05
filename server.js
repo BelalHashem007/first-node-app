@@ -1,36 +1,23 @@
-import http from "node:http";
-import fs from "node:fs";
+const express = require('express');
+const app = express();
 
-
-
-const server = http.createServer((req, res) => {
-    let path = "./mypages/";
-  switch (req.url) {
-    case "/":
-      path += "index.html";
-      res.statusCode = 200;
-      break;
-    case "/about":
-      path += "about.html";
-      res.statusCode = 200;
-      break;
-    case "/contact":
-      path += "contact-me.html";
-      res.statusCode = 200;
-      break;
-    default:
-      path += "404.html";
-      res.statusCode = 404;
-  }
-
-  fs.readFile(path, (err, data) => {
-    if (err) {
-      console.log(err);
-      res.end();
-    }
-    res.write(data);
-    res.end();
-  });
+app.get('/',(req,res)=>{
+  res.status(200).sendFile(__dirname+'/mypages/index.html')
 });
 
-server.listen(8000);
+app.get('/about',(req,res)=>{
+  res.status(200).sendFile(__dirname+'/mypages/about.html')
+});
+
+app.get('/contact',(req,res)=>{
+  res.status(200).sendFile(__dirname+'/mypages/contact-me.html')
+});
+
+app.use((req,res)=>{
+  res.sendFile(__dirname+'/mypages/404.html')
+})
+
+app.listen(8000,error=>{
+  if (error) throw error;
+  console.log('listening to port 8000: ');
+})
